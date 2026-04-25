@@ -2,39 +2,26 @@ package org.example;
 
 import java.util.Random;
 
+import java.util.Scanner;
+
 public class TicTacToe {
+
+    // Method to get slot input from user
+    public static int getUserSlot() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = scanner.nextInt();
+
+        return slot; // return the entered value
+    }
 
     public static void main(String[] args) {
 
-        // Step 1: Create Random object
-        Random random = new Random();
+        // Call method
+        int userSlot = getUserSlot();
 
-        // Step 2: Generate random number (0 or 1)
-        int toss = random.nextInt(2);
-
-        // Step 3: Declare game state variables
-        char player1Symbol;
-        char player2Symbol;
-        int currentPlayer;
-
-        // Step 4: Conditional logic for assigning roles
-        if (toss == 0) {
-            currentPlayer = 1;
-            player1Symbol = 'X';
-            player2Symbol = 'O';
-        } else {
-            currentPlayer = 2;
-            player1Symbol = 'O';
-            player2Symbol = 'X';
-        }
-
-        // Step 5: Display results
-        System.out.println("Toss Result: Player " + currentPlayer + " starts!");
-
-        System.out.println("Player 1 Symbol: " + player1Symbol);
-        System.out.println("Player 2 Symbol: " + player2Symbol);
-
-        System.out.println("Current Player: Player " + currentPlayer +
-                " (" + (currentPlayer == 1 ? player1Symbol : player2Symbol) + ")");
+        // Display entered value (for testing)
+        System.out.println("You entered slot: " + userSlot);
     }
 }
