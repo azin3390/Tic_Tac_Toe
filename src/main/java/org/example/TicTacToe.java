@@ -6,28 +6,41 @@ import java.util.Scanner;
 
 public class TicTacToe {
 
-    // Utility method to convert slot → row & column
-    public static int[] convertSlotToIndex(int slot) {
 
-        // Step 1: Convert to zero-based index
-        int index = slot - 1;
+        // Method to validate the move
+        public static boolean isValidMove(char[][] board, int row, int col) {
 
-        // Step 2: Calculate row and column
-        int row = index / 3;
-        int col = index % 3;
+            // Step 1: Boundary check (0–2)
+            if (row < 0 || row > 2 || col < 0 || col > 2) {
+                System.out.println("Invalid move: Out of bounds!");
+                return false;
+            }
 
-        // Step 3: Return as array
-        return new int[]{row, col};
+            // Step 2: Check if cell is empty
+            if (board[row][col] != '-') {
+                System.out.println("Invalid move: Cell already occupied!");
+                return false;
+            }
+
+            // Step 3: Valid move
+            return true;
+        }
+
+        public static void main(String[] args) {
+
+            // Sample board
+            char[][] board = {
+                    {'X', '-', '-'},
+                    {'-', 'O', '-'},
+                    {'-', '-', '-'}
+            };
+
+            int row = 1;
+            int col = 1;
+
+            // Validate move
+            boolean result = isValidMove(board, row, col);
+
+            System.out.println("Move valid? " + result);
+        }
     }
-
-    public static void main(String[] args) {
-
-        int slot = 5; // example input
-
-        int[] position = convertSlotToIndex(slot);
-
-        System.out.println("Slot: " + slot);
-        System.out.println("Row: " + position[0]);
-        System.out.println("Column: " + position[1]);
-    }
-}
